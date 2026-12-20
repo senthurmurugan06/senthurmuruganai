@@ -1,4 +1,3 @@
-import { Suspense, lazy } from 'react'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
@@ -9,18 +8,9 @@ import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { Toaster } from './components/Toaster'
 
-// Both 3D canvases are code-split so three.js never blocks first paint.
-const Background3D = lazy(() =>
-  import('./components/Background3D').then((module) => ({ default: module.Background3D })),
-)
-
 export default function App() {
   return (
     <div className="relative min-h-screen">
-      {/* Global particle background + nebulae */}
-      <Suspense fallback={null}>
-        <Background3D />
-      </Suspense>
 
       <div className="relative z-10">
         <a

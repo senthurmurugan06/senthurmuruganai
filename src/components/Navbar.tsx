@@ -71,7 +71,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop links */}
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {siteConfig.nav.map((item) => {
             const isActive = active === item.id
             return (
@@ -89,7 +89,7 @@ export function Navbar() {
                     className={cn(
                       'absolute inset-0 -z-10 rounded-full border transition-all duration-300',
                       isActive
-                        ? 'border-cyan/45 bg-cyan/10 shadow-[0_0_18px_-6px_rgba(0,217,255,0.9)]'
+                        ? 'border-white/10 bg-white/5'
                         : 'border-transparent',
                     )}
                     aria-hidden="true"
@@ -110,7 +110,7 @@ export function Navbar() {
               className="!px-5 !py-2.5 text-sm"
               icon={ArrowUpRight}
             >
-              Let&rsquo;s Connect
+              Let&rsquo;s talk
             </GlowButton>
           </div>
 
@@ -177,7 +177,7 @@ export function Navbar() {
                 icon={ArrowUpRight}
                 onClick={() => setOpen(false)}
               >
-                Let&rsquo;s Connect
+                Let&rsquo;s talk
               </GlowButton>
             </div>
           </motion.div>

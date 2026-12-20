@@ -1,6 +1,6 @@
 # Senthur Murugan — Futuristic 3D Developer Portfolio
 
-A dark, neon-purple/cyan single-page portfolio built with **React + TypeScript + Vite + Tailwind CSS**, featuring a **procedural Three.js scene** (VR-headset character, holographic brain, orbital rings, particle nebula), scroll-reveal animations, a validated contact form, and full responsive behaviour from 1920px down to 375px.
+A charcoal and lavender single-page portfolio built with **React + TypeScript + Vite + Tailwind CSS**, featuring a **interactive Three.js sculpture** and a switchable VR developer scene, scroll-reveal animations, a validated contact form, and full responsive behaviour from 1920px down to 375px.
 
 **🟢 Live:** [ai-enthusiast-portfolio-ten.vercel.app](https://ai-enthusiast-portfolio-ten.vercel.app) · **📦 Repo:** [github.com/senthurmurugan06/senthurmuruganai](https://github.com/senthurmurugan06/senthurmuruganai)
 
@@ -38,17 +38,9 @@ A dark, neon-purple/cyan single-page portfolio built with **React + TypeScript +
 
 ## Screenshots
 
-| Desktop hero | Skills grid |
+| Desktop | Mobile |
 | --- | --- |
-| ![Hero](docs/screenshot-hero-desktop.png) | ![Skills](docs/screenshot-skills-desktop.png) |
-
-| Featured project | Contact |
-| --- | --- |
-| ![Projects](docs/screenshot-projects-desktop.png) | ![Contact](docs/screenshot-contact-desktop.png) |
-
-| Mobile (375px) | Mobile menu |
-| --- | --- |
-| ![Mobile hero](docs/screenshot-hero-mobile.png) | ![Mobile menu](docs/screenshot-mobile-menu.png) |
+| ![Desktop](docs/screenshot-hero-desktop.png) | ![Mobile](docs/screenshot-hero-mobile.png) |
 
 ## Tech stack
 
@@ -221,7 +213,7 @@ git push -u origin main
 | 404 on the resume or images | Verify the file exists under `public/` (paths are root-absolute, e.g. `/resume/…`). |
 | Contact form says "not connected" | Add the `VITE_EMAILJS_*` variables **and redeploy** — env vars are baked in at build time. |
 | 3D scene not appearing | Check the browser console; WebGL may be disabled. The rest of the page still works. |
-| Fonts look wrong | The site loads Orbitron/Inter from Google Fonts; a blocked CDN falls back to system fonts. |
+| Fonts look wrong | The site loads Space Grotesk and JetBrains Mono from Google Fonts; a blocked CDN falls back to system fonts. |
 
 CLI equivalents:
 

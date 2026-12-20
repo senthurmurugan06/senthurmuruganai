@@ -1,3 +1,4 @@
+import { Sculpture } from './Sculpture'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
@@ -167,7 +168,7 @@ function SceneContent({ reducedMotion }: { reducedMotion: boolean }) {
  * Lazy-loaded by the parent with React.lazy, pauses when scrolled out of view,
  * and shows a loading indicator until the WebGL context is ready.
  */
-export function DeveloperScene() {
+export function DeveloperScene({ developer }: { developer: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [ready, setReady] = useState(false)
   const [inView, setInView] = useState(true)
@@ -199,8 +200,14 @@ export function DeveloperScene() {
         onCreated={() => setReady(true)}
       >
         <CameraRig />
-        <Lights />
-        <SceneContent reducedMotion={reducedMotion} />
+        {developer ? (<>
+          <Lights />
+          <SceneContent reducedMotion={reducedMotion} />
+        </>) : (
+          <ParallaxRig enabled={!reducedMotion}>
+            <Sculpture reducedMotion={reducedMotion} />
+          </ParallaxRig>
+        )}
       </Canvas>
 
       {/* Loading indicator — fades out once the scene is live */}
