@@ -103,6 +103,10 @@ export function Contact() {
         siteConfig.emailjs.serviceId,
         siteConfig.emailjs.templateId,
         {
+          // Support both the standard Contact Us template and custom fields.
+          name: values.name.trim(),
+          email: values.email.trim(),
+          title: values.subject.trim(),
           from_name: values.name.trim(),
           from_email: values.email.trim(),
           subject: values.subject.trim(),

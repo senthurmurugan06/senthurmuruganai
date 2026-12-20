@@ -127,12 +127,12 @@ Everything personal is data-driven. You should never need to touch a component.
 
 ## Contact form setup
 
-The contact section offers LinkedIn until all three public EmailJS settings are present.
+Production builds use the public EmailJS identifiers in `src/data/site.ts`. Development defaults to LinkedIn. Any environment override replaces the whole set, so incomplete settings also fall back to LinkedIn.
 
 1. Connect an email service at [EmailJS](https://www.emailjs.com/) and create a template.
 2. In **To Email**, enter the destination address directly in the EmailJS dashboard. Do not use a template variable for the recipient. Set **Reply To** to `{{from_email}}`. Use `{{from_name}}`, `{{subject}}` and `{{message}}` for the content.
 3. Restrict allowed origins to your site in EmailJS. Never put private keys or the destination address in browser code or Vite variables.
-4. In Vercel project settings, add `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY`, then redeploy. For local testing, use an ignored `.env.local` based on `.env.example`.
+4. To override the production defaults in Vercel, add `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY`, then redeploy. For local testing, use an ignored `.env.local` based on `.env.example`.
 5. Verify delivery in the receiving inbox. Replies can reveal the sending address, so use an alias if needed.
 
 ## Regenerating the generated assets

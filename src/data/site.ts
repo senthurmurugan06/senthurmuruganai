@@ -10,6 +10,17 @@ export interface NavLink {
   label: string
 }
 
+// Only browser-visible identifiers belong here. Keep the recipient in EmailJS.
+const emailjsOverrides = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim(),
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim(),
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim(),
+}
+
+// Never mix a partial override with another account's production settings.
+const useProductionDefaults =
+  import.meta.env.PROD && Object.values(emailjsOverrides).every(value => value === undefined)
+
 export const siteConfig = {
   /** Display name used in the navbar, hero and footer brand. */
   name: 'Senthur Murugan',
@@ -75,16 +86,17 @@ export const siteConfig = {
     { id: 'contact', label: 'Contact' },
   ] satisfies NavLink[],
 
-  /**
-   * EmailJS credentials (optional).
-   * Set these as VITE_EMAILJS_* environment variables in Vercel / .env.local —
-   * never commit them. See README → "Contact form setup".
-   */
-  emailjs: {
-    serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID ?? '',
-    templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? '',
-    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY ?? '',
-  },
+  emailjs: useProductionDefaults
+    ? {
+        serviceId: 'service_s5jlepp',
+        templateId: 'template_941s6ck',
+        publicKey: 'wrPpH0gbXLIABC_K0',
+      }
+    : {
+        serviceId: emailjsOverrides.serviceId ?? '',
+        templateId: emailjsOverrides.templateId ?? '',
+        publicKey: emailjsOverrides.publicKey ?? '',
+      },
 
   /** Social proof / SEO defaults. */
   seo: {
@@ -97,7 +109,7 @@ export const siteConfig = {
 /** Stable id list used by the scroll-spy navigation hook. */
 export const navIds: string[] = siteConfig.nav.map((item) => item.id)
 
-/** True when EmailJS has been configured through environment variables. */
+/** True when EmailJS has been configured with all three identifiers. */
 export const isEmailJsConfigured = Boolean(
   siteConfig.emailjs.serviceId && siteConfig.emailjs.templateId && siteConfig.emailjs.publicKey,
 )
