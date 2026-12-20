@@ -102,8 +102,10 @@ export function Hero() {
               <span className="block font-body text-lg font-medium text-muted sm:text-xl">
                 Hello, I&rsquo;m{' '}
               </span>
-              <span className="text-gradient mt-2 block text-[3rem] font-black tracking-tight sm:text-[4rem] lg:text-[4.4rem] xl:text-[5rem]">
-                {siteConfig.headline}
+              <span className="hero-name text-gradient mt-2 block pb-2 text-[clamp(2.6rem,12vw,5rem)] font-black tracking-tight lg:text-[clamp(4rem,6vw,5rem)]">
+                {siteConfig.headline.split(' ').map(word => (
+                  <span key={word} className="block">{word}{' '}</span>
+                ))}
               </span>
             </h1>
           </Reveal>

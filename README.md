@@ -1,4 +1,4 @@
-# AI Enthusiast — Futuristic 3D Developer Portfolio
+# Senthur Murugan — Futuristic 3D Developer Portfolio
 
 A dark, neon-purple/cyan single-page portfolio built with **React + TypeScript + Vite + Tailwind CSS**, featuring a **procedural Three.js scene** (VR-headset character, holographic brain, orbital rings, particle nebula), scroll-reveal animations, a validated contact form, and full responsive behaviour from 1920px down to 375px.
 

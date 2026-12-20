@@ -30,6 +30,7 @@ OUT = os.path.join(
 rng = np.random.default_rng(42)
 
 FONT_CANDIDATES = [
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
     "/System/Library/Fonts/Supplemental/Arial.ttf",
     "/Library/Fonts/Arial Bold.ttf",
@@ -148,8 +149,8 @@ def main() -> None:
     hello_font = font(34)
     draw.text((74, 150), "Hello, I'm", font=hello_font, fill=(170, 181, 209, 255))
 
-    title_font = font(126)
-    title = "AI Enthusiast"
+    title_font = font(74)
+    title = "Senthur Murugan"
     # Gradient fill: cyan -> electric blue -> neon purple, left to right
     tb = draw.textbbox((0, 0), title, font=title_font)
     tw, th = tb[2] - tb[0], tb[3] - tb[1]
@@ -184,7 +185,7 @@ def main() -> None:
     draw = ImageDraw.Draw(image, "RGBA")
 
     # ---------------------------------------------------------------- tagline
-    tag_font = font(40)
+    tag_font = font(30)
     tagline = '"Turning Ideas into Intelligent Solutions"'
     draw.text((74, 372), tagline, font=tag_font, fill=(245, 247, 255, 240))
 
@@ -193,7 +194,7 @@ def main() -> None:
     draw.line([(576, 452), (700, 452)], fill=(139, 44, 255, 140), width=2)
 
     # Footer line
-    foot_font = font(24)
+    foot_font = font(21)
     draw.text(
         (74, 486),
         "Brain Tumor Segmentation  ·  Deep Learning Research  ·  Full-stack Development",

@@ -66,7 +66,7 @@ export const projects: Project[] = [
       'This site: a dark, futuristic 3D-style portfolio showcasing CSE and software-development work, AI/ML interests and academic projects, built to present my work professionally and support freelance opportunities. Implemented with React, TypeScript, Tailwind CSS and a procedurally modelled Three.js scene — lazy-loaded, responsive from 1920px to 375px and respectful of reduced-motion preferences.',
     tags: ['React', 'Three.js', 'TypeScript'],
     image: '/images/og-cover.png',
-    imageAlt: 'Open Graph cover art for the AI Enthusiast portfolio website',
+    imageAlt: 'Open Graph cover art for the Senthur Murugan portfolio website',
     imageBadge: 'this website',
     url: 'https://ai-enthusiast-portfolio-ten.vercel.app',
     repo: 'https://github.com/senthurmurugan06/ai-enthusiast-portfolio',

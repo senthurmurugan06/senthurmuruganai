@@ -54,12 +54,13 @@ export function Projects() {
               <div className="relative min-h-[15rem] overflow-hidden bg-abyss sm:min-h-[19rem] lg:min-h-[27rem]">
                 {!imageFailed ? (
                   <img
+                    key={project.id}
                     src={project.image}
                     alt={project.imageAlt}
                     loading="lazy"
                     decoding="async"
                     onError={() => setImageFailed(true)}
-                    className="absolute inset-0 h-full w-full object-cover"
+                    className="project-art absolute inset-0 h-full w-full object-cover"
                   />
                 ) : (
                   // Graceful fallback if the asset is missing

@@ -53,7 +53,7 @@ function ParallaxRig({ enabled, children }: { enabled: boolean; children: ReactN
   useFrame((state, delta) => {
     const group = groupRef.current
     if (!group || !enabled) return
-    group.rotation.y = THREE.MathUtils.damp(group.rotation.y, state.pointer.x * 0.26, 3, delta)
+    group.rotation.y = THREE.MathUtils.damp(group.rotation.y, state.pointer.x * 0.26 + Math.min(window.scrollY / window.innerHeight, 1) * 0.65, 3, delta)
     group.rotation.x = THREE.MathUtils.damp(group.rotation.x, -state.pointer.y * 0.13, 3, delta)
   })
 
@@ -104,10 +104,53 @@ function SceneParticles() {
   )
 }
 
+/** Two luminous strands with pulses travelling along their 3D paths. */
+function SignalHelix({ reducedMotion }: { reducedMotion: boolean }) {
+  const rig = useRef<THREE.Group>(null)
+  const pulses = useRef<THREE.Mesh[]>([])
+  const paths = useMemo(() => [0, Math.PI].map(phase =>
+    new THREE.CatmullRomCurve3(Array.from({ length: 121 }, (_, i) => {
+      const t = i / 120
+      const angle = t * Math.PI * 5 + phase
+      return new THREE.Vector3(0.38 * Math.cos(angle), 6 * t - 3, 0.38 * Math.sin(angle))
+    }))
+  ), [])
+
+  useFrame(({ clock }) => {
+    if (!rig.current || reducedMotion) return
+    rig.current.rotation.y = clock.elapsedTime * 0.42
+    pulses.current.forEach((pulse, i) => {
+      const t = (clock.elapsedTime * 0.14 + i * 0.5) % 1
+      paths[i].getPoint(t, pulse.position)
+      pulse.scale.setScalar(Math.sin(Math.PI * t))
+    })
+  })
+
+  return (
+    <group position={[0, 1.85, -1.65]} rotation={[0, 0, -1.05]}>
+      <group ref={rig}>
+        {paths.map((path, i) => (
+          <group key={i}>
+            <mesh>
+              <tubeGeometry args={[path, 144, 0.012, 6, false]} />
+              <meshBasicMaterial color={i ? '#ab70ff' : '#38e6ff'} transparent opacity={0.55} depthWrite={false} />
+            </mesh>
+            <mesh ref={node => { if (node) pulses.current[i] = node }} position={path.getPoint(0.35 + i * 0.3)}>
+              <sphereGeometry args={[0.065, 12, 8]} />
+              <meshBasicMaterial color="#e7fcff" />
+            </mesh>
+          </group>
+        ))}
+      </group>
+    </group>
+  )
+}
+
 function SceneContent({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <ParallaxRig enabled={!reducedMotion}>
       <group position={[0, -1.5, 0]}>
+        <SignalHelix reducedMotion={reducedMotion} />
         <Platform />
         <DeveloperCharacter position={[-0.55, 0, 0.3]} />
         <HolographicBrain position={[0.95, 2.5, -0.2]} scale={0.68} />

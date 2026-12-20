@@ -16,7 +16,7 @@ export interface SocialLink {
  * the button renders as "not configured yet" instead of linking somewhere fake.
  */
 export const socialLinks: SocialLink[] = [
-  { id: 'github', label: 'GitHub', url: null, brand: 'github' },
+  { id: 'github', label: 'GitHub', url: 'https://github.com/senthurmurugan06', brand: 'github' },
   { id: 'linkedin', label: 'LinkedIn', url: null, brand: 'linkedin' },
   { id: 'youtube', label: 'YouTube', url: null, brand: 'youtube' },
   { id: 'x', label: 'X', url: null, brand: 'x' },

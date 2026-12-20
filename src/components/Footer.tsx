@@ -17,7 +17,7 @@ export function Footer() {
                 <CodeXml size={20} className="text-cyan" aria-hidden />
               </span>
               <span className="font-display text-lg font-bold text-ink">
-                AI <span className="text-gradient">Enthusiast</span>
+                Senthur <span className="text-gradient">Murugan</span>
               </span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
@@ -61,7 +61,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row">
           <p className="font-mono text-[0.68rem] tracking-[0.14em] text-muted/70">
-            © {year} {siteConfig.fullName} · {siteConfig.name}. All rights reserved.
+            © {year} {siteConfig.fullName}. All rights reserved.
           </p>
           <p className="font-mono text-[0.68rem] tracking-[0.14em] text-muted/70">
             Built with React · TypeScript · Three.js · Tailwind CSS

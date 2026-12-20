@@ -12,14 +12,14 @@ export interface NavLink {
 
 export const siteConfig = {
   /** Display name used in the navbar, hero and footer brand. */
-  name: 'AI Enthusiast',
+  name: 'Senthur Murugan',
   /**
    * Real full name — used in the About copy, footer copyright, resume,
    * JSON-LD structured data and SEO.
    */
   fullName: 'Senthur Murugan T',
   /** Hero headline after "Hello, I'm". */
-  headline: 'AI Enthusiast',
+  headline: 'Senthur Murugan',
   /** Professional tagline. */
   tagline: 'Turning Ideas into Intelligent Solutions',
   /** Hero eyebrow / specialization strip. */
@@ -106,7 +106,7 @@ export const siteConfig = {
 
   /** Social proof / SEO defaults. */
   seo: {
-    title: 'AI Enthusiast — Turning Ideas into Intelligent Solutions',
+    title: 'Senthur Murugan — Turning Ideas into Intelligent Solutions',
     description:
       'Senthur Murugan T — Computer Science & Engineering (M.E.) · AI & Machine Learning · Developer. Explore my projects, skills and research in intelligent solutions from Chennai, India.',
   },

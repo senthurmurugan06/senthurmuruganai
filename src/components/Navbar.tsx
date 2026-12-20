@@ -66,7 +66,7 @@ export function Navbar() {
             <CodeXml size={20} className="text-cyan" aria-hidden />
           </span>
           <span className="whitespace-nowrap font-display text-base font-bold tracking-wide text-ink md:text-lg">
-            AI <span className="text-gradient">Enthusiast</span>
+            Senthur <span className="text-gradient">Murugan</span>
           </span>
         </a>
 

@@ -396,3 +396,23 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name {
+    background-size: 155% 100%;
+    animation: name-shimmer 5s ease-in-out infinite alternate;
+  }
+
+  .project-art {
+    animation: project-turn 650ms cubic-bezier(.2,.8,.2,1);
+  }
+}
+
+@keyframes name-shimmer {
+  to { background-position: 100% 50%; }
+}
+
+@keyframes project-turn {
+  from { opacity: 0; transform: perspective(900px) rotateY(-22deg) scale(.88); }
+  to { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1); }
+}
