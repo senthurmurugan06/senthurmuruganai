@@ -44,7 +44,7 @@ export function Projects() {
               Featured <span className="text-gradient">Projects</span>
             </>
           }
-          subtitle="Research-driven builds that turn ideas into working systems."
+          subtitle="Medical imaging, browser tools and blockchain applications."
         />
 
         <Reveal>
@@ -125,26 +125,28 @@ export function Projects() {
                   ))}
                 </ul>
 
-                <div className="mt-1 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => handleProjectLink('url')}
-                    className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
-                  >
-                    <Eye size={16} aria-hidden />
-                    View Project
-                    <ArrowUpRight size={15} aria-hidden />
-                  </button>
+                {(project.url || project.repo) && (
+                  <div className="mt-1 flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleProjectLink('url')}
+                      className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                    >
+                      <Eye size={16} aria-hidden />
+                      View Project
+                      <ArrowUpRight size={15} aria-hidden />
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => handleProjectLink('repo')}
-                    className="btn-ghost inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
-                  >
-                    <BrandIcon brand="github" size={16} />
-                    GitHub
-                  </button>
-                </div>
+                    <button
+                      type="button"
+                      onClick={() => handleProjectLink('repo')}
+                      className="btn-ghost inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
+                    >
+                      <BrandIcon brand="github" size={16} />
+                      GitHub
+                    </button>
+                  </div>
+                )}
 
                 {/* ---------------------- project navigation ------------------- */}
                 <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-5">

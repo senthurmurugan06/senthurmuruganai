@@ -29,9 +29,8 @@ export const siteConfig = {
   /** Physical location shown in the contact section. */
   location: 'Chennai, Tamil Nadu, India',
 
-  /** Professional profile — sourced from the supplied resume. */
   profile:
-    'M.E. Computer Science and Engineering student with a strong academic record and interests in Artificial Intelligence, Machine Learning, deep learning, medical image analysis and software development. My academic and project work includes a proposed hybrid deep-learning approach for brain-tumour MRI segmentation and PDFWorld, a browser-based PDF processing platform. I enjoy building practical software and AI systems, conducting applied research, and I am exploring freelance software-development opportunities.',
+    'I’m pursuing an M.E. in Computer Science and Engineering. My undergraduate work focused on building software with Ethereum. Today I’m studying how deep learning can help identify tumour boundaries in brain MRI scans.',
 
   /** Education history — institution names and dates were not supplied, so
    *  only the verified degrees and CGPAs are shown. */
@@ -39,12 +38,14 @@ export const siteConfig = {
     {
       degree: 'M.E. — Computer Science & Engineering',
       result: 'CGPA 9.09 / 10',
-      note: 'Through Semester II (reported Oct 2026)',
+      note: 'Through Semester II',
+      project: 'Research proposal · Brain tumour segmentation in MRI scans',
     },
     {
       degree: 'B.E. — Computer Science & Engineering',
       result: 'CGPA 8.59 / 10',
       note: 'Completed',
+      project: 'B.E. project · NFT Auction Platform on the Ethereum blockchain',
     },
   ],
 
@@ -57,18 +58,6 @@ export const siteConfig = {
     'Human-Centered AI',
     'Advanced Software Testing & Quality Assurance',
     'Green Computing',
-  ],
-
-  /**
-   * Research interests — taken verbatim in spirit from the supplied resume.
-   * Kept as data so the About/Research sections stay in sync.
-   */
-  researchInterests: [
-    'Medical image analysis & computer-aided diagnosis',
-    'Attention mechanisms & contextual modelling for dense prediction',
-    'Hybrid CNN + transformer architectures',
-    'Reliable deep learning for high-stakes applications',
-    'Applied AI/ML and practical software engineering',
   ],
 
   /**

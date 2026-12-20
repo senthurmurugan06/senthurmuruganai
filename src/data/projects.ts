@@ -32,11 +32,11 @@ export const projects: Project[] = [
     title: 'Brain Tumor Segmentation',
     subtitle: 'Hybrid nnU-Net + Contextual Transformer',
     description:
-      'Approved project title: "Brain Tumor Segmentation Utilises Hybrid Architecture Blend nnU-Net and a Contextual Transformer." The work combines nnU-Net’s strong local segmentation with a contextual transformer so tumour regions are identified from MRI volumes with both fine-grained detail and broader anatomical context, evaluated with region-based metrics (Dice, IoU, precision, recall) against a baseline. Status: at the starting stage — no experimental results are claimed yet.',
+      'My M.E. proposal pairs nnU-Net with a contextual transformer to identify tumour regions in brain MRI scans. I plan to compare the combined model with nnU-Net alone using Dice, IoU, precision and recall.',
     tags: ['AI/ML', 'Deep Learning', 'Medical Imaging'],
     image: '/images/projects/brain-tumor-segmentation.jpg',
     imageAlt:
-      'Axial MRI brain scan with a highlighted tumour region produced by the segmentation model',
+      'Axial MRI brain scan with a highlighted tumour region illustrating the segmentation task',
     imageBadge: 'MRI · segmentation overlay',
     url: null,
     repo: null,
@@ -59,18 +59,18 @@ export const projects: Project[] = [
     category: 'Software Project',
   },
   {
-    id: 'developer-portfolio',
-    title: 'Developer Portfolio Website',
-    subtitle: 'Dark Futuristic 3D Portfolio · React + Three.js',
+    id: 'nft-auction',
+    title: 'NFT Auction Platform',
+    subtitle: 'Ethereum blockchain',
     description:
-      'This site: a dark, futuristic 3D-style portfolio showcasing CSE and software-development work, AI/ML interests and academic projects, built to present my work professionally and support freelance opportunities. Implemented with React, TypeScript, Tailwind CSS and a procedurally modelled Three.js scene — lazy-loaded, responsive from 1920px to 375px and respectful of reduced-motion preferences.',
-    tags: ['React', 'Three.js', 'TypeScript'],
-    image: '/images/og-cover.png',
-    imageAlt: 'Open Graph cover art for the Senthur Murugan portfolio website',
-    imageBadge: 'this website',
-    url: 'https://ai-enthusiast-portfolio-ten.vercel.app',
-    repo: 'https://github.com/senthurmurugan06/ai-enthusiast-portfolio',
-    category: 'Web Project',
+      'For my B.E. in Computer Science and Engineering, I built a platform for auctioning non-fungible tokens (NFTs) on Ethereum. The project gave me a practical way to explore how bidding and digital ownership work together on a blockchain.',
+    tags: ['Ethereum', 'Blockchain', 'NFTs'],
+    image: '/images/projects/ethereum.svg',
+    imageAlt: 'Faceted Ethereum symbol above glowing rings and connected nodes',
+    imageBadge: 'Ethereum · NFT auctions',
+    url: null,
+    repo: null,
+    category: 'B.E. Project',
   },
 ]
 

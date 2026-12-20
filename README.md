@@ -2,7 +2,7 @@
 
 A dark, neon-purple/cyan single-page portfolio built with **React + TypeScript + Vite + Tailwind CSS**, featuring a **procedural Three.js scene** (VR-headset character, holographic brain, orbital rings, particle nebula), scroll-reveal animations, a validated contact form, and full responsive behaviour from 1920px down to 375px.
 
-**🟢 Live:** [ai-enthusiast-portfolio-ten.vercel.app](https://ai-enthusiast-portfolio-ten.vercel.app) · **📦 Repo:** [github.com/senthurmurugan06/ai-enthusiast-portfolio](https://github.com/senthurmurugan06/ai-enthusiast-portfolio)
+**🟢 Live:** [ai-enthusiast-portfolio-ten.vercel.app](https://ai-enthusiast-portfolio-ten.vercel.app) · **📦 Repo:** [github.com/senthurmurugan06/senthurmuruganai](https://github.com/senthurmurugan06/senthurmuruganai)
 
 ![Hero — desktop](docs/screenshot-hero-desktop.png)
 
@@ -107,7 +107,7 @@ portfolio/
 │   │   ├── site.ts             # name, tagline, email, nav, EmailJS keys, resume
 │   │   ├── projects.ts         # featured project(s), tags, url/repo (null = toast)
 │   │   ├── skills.ts           # 8 skill cards + brand colours
-│   │   ├── research.ts         # areas, objectives, methodology, stack, publications
+│   │   ├── research.ts         # academic work and project status
 │   │   └── socialLinks.ts      # GitHub/LinkedIn/YouTube/X (url: null = toast)
 │   ├── hooks/                  # useActiveSection, useTilt
 │   ├── utils/                  # cn, toast, spriteTexture
@@ -126,8 +126,7 @@ Everything personal is data-driven. You should never need to touch a component.
 | Swap the resume file | replace `public/resume/Senthur-Murugan-Resume.pdf` |
 | Add / edit projects (title, tags, image, links) | `src/data/projects.ts` — set `url`/`repo` to enable the buttons |
 | Reorder or restyle the 8 skill cards | `src/data/skills.ts` (`accent` drives the neon hover colour) |
-| Edit research areas / objectives / stack | `src/data/research.ts` |
-| Add publication links | `src/data/research.ts` → `publications` (empty array shows an honest placeholder) |
+| Edit academic work | `src/data/research.ts` |
 | Enable social profile buttons | `src/data/socialLinks.ts` → replace `url: null` |
 | Change the navbar items | `src/data/site.ts` → `nav` (add the matching `<section id>` too) |
 | Tweak colours / fonts / glow | `src/index.css` → `@theme` block |
@@ -171,7 +170,7 @@ Requires Python 3 with `pillow` and `numpy` (both preinstalled on macOS).
 | --- | --- |
 | Production URL | https://ai-enthusiast-portfolio-ten.vercel.app |
 | Project | `senthur-murugan-s-projects/ai-enthusiast-portfolio` |
-| GitHub repo | https://github.com/senthurmurugan06/ai-enthusiast-portfolio |
+| GitHub repo | https://github.com/senthurmurugan06/senthurmuruganai |
 
 > Note: the shorter `ai-enthusiast-portfolio.vercel.app` alias is claimed by an unrelated account on Vercel, so the canonical/OG URLs in `index.html` point at the `-ten` production URL above. If you rename the project, update `index.html` and `src/data/projects.ts` to match.
 

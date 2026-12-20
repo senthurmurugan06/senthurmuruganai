@@ -34,7 +34,7 @@ export function About() {
               About <span className="text-gradient">Me</span>
             </>
           }
-          subtitle="The background, motivations and focus behind the work."
+          subtitle="Computer Science and Engineering · Chennai, India"
         />
 
         <Reveal>
@@ -75,7 +75,7 @@ export function About() {
               {/* --------------------------- copy ---------------------------- */}
               <div>
                 <p className="text-base leading-relaxed text-muted sm:text-lg">
-                  <span className="font-semibold text-ink">{siteConfig.fullName}</span> —{' '}
+                  My name is <span className="font-semibold text-ink">{siteConfig.fullName}</span>.{' '}
                   {siteConfig.profile}
                 </p>
 
@@ -98,9 +98,21 @@ export function About() {
                         </span>
                         <span className="block text-[0.72rem] text-muted/80">{entry.note}</span>
                       </span>
+                      <p className="mt-2 w-full border-t border-white/10 pt-2 text-sm text-muted">
+                        {entry.project}
+                      </p>
                     </div>
                   ))}
                 </div>
+
+                <h3 className="mt-6 font-semibold text-ink">M.E. coursework</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {siteConfig.coursework.map(course => (
+                    <li key={course} className="rounded-lg bg-cyan/5 px-3 py-2 text-sm text-cyan">
+                      {course}
+                    </li>
+                  ))}
+                </ul>
 
                 <ul className="mt-7 space-y-3.5">
                   {facts.map((fact) => (
