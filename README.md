@@ -32,7 +32,7 @@ A charcoal and lavender single-page portfolio built with **React + TypeScript + 
 - **Real 3D, zero external models** — the character, holographic brain, orbital rings and platform are built procedurally from primitives, so the repo has no third-party GLB/licence risk. The 3D is **lazy-loaded** (`React.lazy`) and **code-split**; three.js never enters the initial bundle.
 - **Performance minded** — three.js lives in its own chunk (≈918 KB raw / ≈242 KB gzip, loaded only for the hero scene), the main bundle gzips to ≈138 KB, canvases pause when scrolled out of view, and images are lazy-loaded.
 - **Social profiles** — GitHub and LinkedIn open in a new tab. YouTube displays a coming-soon notice until a channel URL is supplied.
-- **Validated contact form** — inline per-field validation, sending/success/error states, EmailJS delivery with a `mailto:` fallback and an explicit "not configured" message.
+- **Validated contact form** — inline per-field validation, sending/success/error states, EmailJS delivery with a private recipient and a LinkedIn alternative.
 - **Responsive 1920 → 375px**, keyboard accessible, `prefers-reduced-motion` respected (animations, parallax and 3D motion all disable).
 - **SEO ready** — semantic HTML, meta description, Open Graph/Twitter card, JSON-LD `Person` schema, favicon.
 
@@ -96,7 +96,7 @@ portfolio/
 │   │   ├── OrbitalRings.tsx  Platform.tsx  FloatingLaptop.tsx  Background3D.tsx
 │   │   └── Reveal.tsx  SectionHeading.tsx  GlowButton.tsx  Toaster.tsx …
 │   ├── data/                   # ← ALL editable content lives here
-│   │   ├── site.ts             # name, tagline, email, nav, EmailJS keys, resume
+│   │   ├── site.ts             # name, tagline, nav, EmailJS keys, resume
 │   │   ├── projects.ts         # featured project(s), tags, url/repo (null = toast)
 │   │   ├── skills.ts           # 8 skill cards + brand colours
 │   │   ├── research.ts         # academic work and project status
@@ -114,7 +114,6 @@ Everything personal is data-driven. You should never need to touch a component.
 | I want to… | Edit |
 | --- | --- |
 | Change my name / tagline / location | `src/data/site.ts` → `siteConfig` |
-| Set my real email address | `src/data/site.ts` → `email: 'you@example.com'` |
 | Swap the resume file | replace `public/resume/Senthur-Murugan-Resume.pdf` |
 | Add / edit projects (title, tags, image, links) | `src/data/projects.ts` — set `url`/`repo` to enable the buttons |
 | Reorder or restyle the 8 skill cards | `src/data/skills.ts` (`accent` drives the neon hover colour) |
@@ -128,15 +127,13 @@ Everything personal is data-driven. You should never need to touch a component.
 
 ## Contact form setup
 
-The form uses a three-level fallback chain, so it is never broken:
+The contact section offers LinkedIn until all three public EmailJS settings are present.
 
-1. **EmailJS (recommended)** — real delivery from the browser:
-   1. Create a free account at [emailjs.com](https://www.emailjs.com), add an email service and a template.
-   2. In the template, use these variables: `{{from_name}}`, `{{from_email}}`, `{{subject}}`, `{{message}}`.
-   3. Copy `.env.example` → `.env.local` and fill in `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`.
-   4. On Vercel, add the same three variables under **Project → Settings → Environment Variables**, then redeploy.
-2. **mailto: fallback** — if EmailJS is not configured but `siteConfig.email` is set, submitting opens the visitor's mail app with the message pre-filled.
-3. **Honest message** — otherwise the form validates fully and explains exactly how to connect delivery.
+1. Connect an email service at [EmailJS](https://www.emailjs.com/) and create a template.
+2. In **To Email**, enter the destination address directly in the EmailJS dashboard. Do not use a template variable for the recipient. Set **Reply To** to `{{from_email}}`. Use `{{from_name}}`, `{{subject}}` and `{{message}}` for the content.
+3. Restrict allowed origins to your site in EmailJS. Never put private keys or the destination address in browser code or Vite variables.
+4. In Vercel project settings, add `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY`, then redeploy. For local testing, use an ignored `.env.local` based on `.env.example`.
+5. Verify delivery in the receiving inbox. Replies can reveal the sending address, so use an alias if needed.
 
 ## Regenerating the generated assets
 
