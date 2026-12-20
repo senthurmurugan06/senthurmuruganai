@@ -1,6 +1,6 @@
 # Senthur Murugan — Futuristic 3D Developer Portfolio
 
-A charcoal and lavender single-page portfolio built with **React + TypeScript + Vite + Tailwind CSS**, featuring a **interactive Three.js sculpture** and a switchable VR developer scene, scroll-reveal animations, a validated contact form, and full responsive behaviour from 1920px down to 375px.
+A charcoal and lavender single-page portfolio built with **React + TypeScript + Vite + Tailwind CSS**, featuring a **interactive 3D developer scene** with rotation controls and a switchable sculpture, scroll-reveal animations, a validated contact form, and full responsive behaviour from 1920px down to 375px.
 
 **🟢 Live:** [ai-enthusiast-portfolio-ten.vercel.app](https://ai-enthusiast-portfolio-ten.vercel.app) · **📦 Repo:** [github.com/senthurmurugan06/senthurmuruganai](https://github.com/senthurmurugan06/senthurmuruganai)
 
@@ -31,7 +31,7 @@ A charcoal and lavender single-page portfolio built with **React + TypeScript + 
 - **Six sections** — Hero, About, Featured Projects, Skills, Research, Contact — plus a sticky navbar with scroll-spy and an animated mobile menu, and a full footer.
 - **Real 3D, zero external models** — the character, holographic brain, orbital rings and platform are built procedurally from primitives, so the repo has no third-party GLB/licence risk. The 3D is **lazy-loaded** (`React.lazy`) and **code-split**; three.js never enters the initial bundle.
 - **Performance minded** — three.js lives in its own chunk (≈918 KB raw / ≈242 KB gzip, loaded only for the hero scene), the main bundle gzips to ≈138 KB, canvases pause when scrolled out of view, and images are lazy-loaded.
-- **No dead buttons** — every unconfigured link (project URL, repository, social profiles) shows an honest toast telling you exactly which file to edit.
+- **Social profiles** — GitHub and LinkedIn open in a new tab. YouTube displays a coming-soon notice until a channel URL is supplied.
 - **Validated contact form** — inline per-field validation, sending/success/error states, EmailJS delivery with a `mailto:` fallback and an explicit "not configured" message.
 - **Responsive 1920 → 375px**, keyboard accessible, `prefers-reduced-motion` respected (animations, parallax and 3D motion all disable).
 - **SEO ready** — semantic HTML, meta description, Open Graph/Twitter card, JSON-LD `Person` schema, favicon.
@@ -100,7 +100,7 @@ portfolio/
 │   │   ├── projects.ts         # featured project(s), tags, url/repo (null = toast)
 │   │   ├── skills.ts           # 8 skill cards + brand colours
 │   │   ├── research.ts         # academic work and project status
-│   │   └── socialLinks.ts      # GitHub/LinkedIn/YouTube/X (url: null = toast)
+│   │   └── socialLinks.ts      # GitHub/LinkedIn/YouTube (url: null = toast)
 │   ├── hooks/                  # useActiveSection, useTilt
 │   ├── utils/                  # cn, toast, spriteTexture
 │   └── index.css               # @theme tokens, glass/neon utilities, reduced-motion

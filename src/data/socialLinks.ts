@@ -17,7 +17,6 @@ export interface SocialLink {
  */
 export const socialLinks: SocialLink[] = [
   { id: 'github', label: 'GitHub', url: 'https://github.com/senthurmurugan06', brand: 'github' },
-  { id: 'linkedin', label: 'LinkedIn', url: null, brand: 'linkedin' },
+  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/senthur-murugan-t-302068230/', brand: 'linkedin' },
   { id: 'youtube', label: 'YouTube', url: null, brand: 'youtube' },
-  { id: 'x', label: 'X', url: null, brand: 'x' },
 ]

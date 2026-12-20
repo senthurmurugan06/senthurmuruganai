@@ -12,7 +12,7 @@ interface SocialLinksProps {
  * Social profile buttons.
  *
  * Configured profiles open in a new tab. Profiles without a URL yet stay
- * interactive but explain exactly which file to edit — no dead links.
+ * interactive and announce that the link is coming soon.
  */
 export function SocialLinks({ className, size = 'md' }: SocialLinksProps) {
   return (
@@ -37,13 +37,9 @@ export function SocialLinks({ className, size = 'md' }: SocialLinksProps) {
             ) : (
               <button
                 type="button"
-                aria-label={`${social.label} — profile link not configured yet`}
-                title={`${social.label} — link not configured yet`}
-                onClick={() =>
-                  showToast(
-                    `Add your ${social.label} URL in src/data/socialLinks.ts to enable this link.`,
-                  )
-                }
+                aria-label={`${social.label} — coming soon`}
+                title={`${social.label} — coming soon`}
+                onClick={() => showToast(`${social.label} link coming soon.`)}
                 className="social-btn opacity-45 hover:opacity-100"
               >
                 {icon}

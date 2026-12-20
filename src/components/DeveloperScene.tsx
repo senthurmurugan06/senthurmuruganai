@@ -48,13 +48,19 @@ function CameraRig() {
 }
 
 /** Damped mouse-parallax wrapper — disabled for reduced-motion users. */
-function ParallaxRig({ enabled, children }: { enabled: boolean; children: ReactNode }) {
+function ParallaxRig({ enabled, angle, children }: { enabled: boolean; angle: number; children: ReactNode }) {
   const groupRef = useRef<THREE.Group>(null)
 
   useFrame((state, delta) => {
     const group = groupRef.current
-    if (!group || !enabled) return
-    group.rotation.y = THREE.MathUtils.damp(group.rotation.y, state.pointer.x * 0.26 + Math.min(window.scrollY / window.innerHeight, 1) * 0.65, 3, delta)
+    if (!group) return
+    if (!enabled) {
+      group.rotation.set(0, angle, 0)
+      return
+    }
+    const scroll = Math.min(window.scrollY / window.innerHeight, 1)
+    const yaw = angle + state.pointer.x * 0.26 + scroll * 0.65
+    group.rotation.y = THREE.MathUtils.damp(group.rotation.y, yaw, 5, delta)
     group.rotation.x = THREE.MathUtils.damp(group.rotation.x, -state.pointer.y * 0.13, 3, delta)
   })
 
@@ -147,9 +153,9 @@ function SignalHelix({ reducedMotion }: { reducedMotion: boolean }) {
   )
 }
 
-function SceneContent({ reducedMotion }: { reducedMotion: boolean }) {
+function SceneContent({ reducedMotion, angle }: { reducedMotion: boolean; angle: number }) {
   return (
-    <ParallaxRig enabled={!reducedMotion}>
+    <ParallaxRig enabled={!reducedMotion} angle={angle}>
       <group position={[0, -1.5, 0]}>
         <SignalHelix reducedMotion={reducedMotion} />
         <Platform />
@@ -168,7 +174,7 @@ function SceneContent({ reducedMotion }: { reducedMotion: boolean }) {
  * Lazy-loaded by the parent with React.lazy, pauses when scrolled out of view,
  * and shows a loading indicator until the WebGL context is ready.
  */
-export function DeveloperScene({ developer }: { developer: boolean }) {
+export function DeveloperScene({ developer, angle }: { developer: boolean; angle: number }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [ready, setReady] = useState(false)
   const [inView, setInView] = useState(true)
@@ -200,11 +206,13 @@ export function DeveloperScene({ developer }: { developer: boolean }) {
         onCreated={() => setReady(true)}
       >
         <CameraRig />
-        {developer ? (<>
-          <Lights />
-          <SceneContent reducedMotion={reducedMotion} />
-        </>) : (
-          <ParallaxRig enabled={!reducedMotion}>
+        {developer ? (
+          <>
+            <Lights />
+            <SceneContent reducedMotion={reducedMotion} angle={angle} />
+          </>
+        ) : (
+          <ParallaxRig enabled={!reducedMotion} angle={angle}>
             <Sculpture reducedMotion={reducedMotion} />
           </ParallaxRig>
         )}

@@ -65,7 +65,7 @@ export const siteConfig = {
    * Leave empty ("") until you have a real address — the UI then renders a
    * clearly-marked placeholder instead of an invented address.
    */
-  email: '',
+  email: 'murugansenthur69@gmail.com',
 
   /** Resume file served from public/. Must exist for the download button. */
   resume: {

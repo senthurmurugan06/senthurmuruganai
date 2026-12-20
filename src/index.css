@@ -344,7 +344,7 @@ main h2 .text-gradient, .intro h1 em {
 .bio { max-width: 28rem; font-size: 1.14rem; color: var(--color-muted); line-height: 1.58; }
 .intro-actions { margin-top: 2rem; gap: 2rem; }
 .intro-actions a:last-child { border-bottom: 1px solid #ffffff55; padding-block: .35rem; }
-.intro-actions a:last-child:hover, .scene-switch:hover { color: var(--color-cyan); }
+.intro-actions a:last-child:hover, .scene-switch button:hover { color: var(--color-cyan); }
 .artwork { position: relative; height: clamp(34rem, 47vw, 43rem); }
 .art-canvas { position: absolute; inset: -4% -6% 4%; }
 .scene-switch {
@@ -356,8 +356,20 @@ main h2 .text-gradient, .intro h1 em {
   text-transform: uppercase;
   letter-spacing: .1em;
   white-space: nowrap;
-  padding: .7rem 1rem;
   color: #cec9df;
+  background: #101015da;
+  border: 1px solid #ffffff20;
+  border-radius: 2rem;
+  gap: 0;
+}
+.scene-switch button {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 2rem;
   cursor: pointer;
 }
 .discipline-strip {
